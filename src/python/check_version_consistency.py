@@ -58,9 +58,19 @@ def main():
     require_one(INDEX, STATUS_RE, "Bikeshed status version")
     require_one(INTRO, UML_HEADING_RE, "UML heading version")
 
+    # Generated diagram releases have exact, manifest-backed links. Keep the
+    # former PNG checks for genuinely historical source versions.
+    diagram_mode = (ROOT / "src/images/diagrams").is_dir() or "src/images/diagrams/" in INTRO.read_text(encoding="utf-8")
+    if diagram_mode and len(full_versions) == 2:
+        try:
+            from sync_diagrams import check
+            check(ROOT, expected_version=full_versions[0]["value"])
+        except (ValueError, KeyError, TypeError, OSError) as exc:
+            errors.append(f"Generated diagram verification: {exc}")
+
     image_matches = matches_in_file(INTRO, IMAGE_RE)
     images = []
-    if not image_matches:
+    if not image_matches and not diagram_mode:
         errors.append(
             f"{INTRO.relative_to(ROOT)}: expected at least one versioned UML image reference; found 0."
         )
@@ -76,6 +86,9 @@ def main():
                     "path": match.group("path"),
                 }
             )
+
+    if diagram_mode and image_matches:
+        errors.append("Legacy UML image references are not allowed with generated diagrams.")
 
     if len(full_versions) == 2:
         versions = {item["value"] for item in full_versions}

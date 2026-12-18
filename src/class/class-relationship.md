@@ -1,4 +1,7 @@
 ### [Relationship](https://w3c.github.io/dxwg/dcat/#Class:Relationship) ### {#relationship}
+
+**Class diagrams (new tab):** <a href="src/images/diagrams/v2.1.0/plantuml/classes/Relationship.svg" target="_blank" rel="noopener noreferrer">PlantUML</a> · <a href="src/images/diagrams/v2.1.0/mermaid/classes/Relationship.svg" target="_blank" rel="noopener noreferrer">Mermaid</a>
+
 <table class="no-style">   
   <thead> 
     <tr> 

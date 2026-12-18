@@ -1,4 +1,7 @@
 ### [Identifier](https://semiceu.github.io/DCAT-AP/releases/3.0.0/#Identifier) ### {#identifier}
+
+**Class diagrams (new tab):** <a href="src/images/diagrams/v2.1.0/plantuml/classes/Identifier.svg" target="_blank" rel="noopener noreferrer">PlantUML</a> · <a href="src/images/diagrams/v2.1.0/mermaid/classes/Identifier.svg" target="_blank" rel="noopener noreferrer">Mermaid</a>
+
 <table class="no-style">   
   <thead> 
     <tr> 

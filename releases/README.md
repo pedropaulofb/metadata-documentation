@@ -35,7 +35,7 @@ Run commands from the repository root. The example below illustrates preparing v
    | `Previous Version` | `https://w3id.org/health-ri/metadata/docs/v2.1.0` |
    | `TR` | Keep `https://w3id.org/health-ri/metadata/docs` |
 
-   Keep the UML heading, diagram reference and Reference LinkML model link in `src/chapter/4-introduction.md` consistent with the version and the pinned model source. Review `CITATION.cff` so its version, publication status, and citation URL describe the released specification.
+   Import the matching versioned diagram bundle using the [maintainer guide](../src/README.md#import-versioned-reference-diagrams). Keep the UML heading, both overview/detailed link pairs, all class-specific links and Reference LinkML model link in `src/chapter/4-introduction.md` consistent with the version and the pinned model source. Review `CITATION.cff` so its version, publication status, and citation URL describe the released specification.
 
 3. Register version access before building the snapshot:
 
@@ -48,10 +48,10 @@ Run commands from the repository root. The example below illustrates preparing v
    ```powershell
    New-Item -ItemType Directory -Force releases/v2.2.0/src/images | Out-Null
    bikeshed spec index.bs releases/v2.2.0/index.html
-   Copy-Item src/images/* releases/v2.2.0/src/images/
+   Copy-Item -Recurse src/images/* releases/v2.2.0/src/images/
    ```
 
-   Include any other local assets required by the generated HTML at the paths it references. Keep existing published version folders and their assets unchanged; future releases receive their own folders.
+   The recursive copy includes the versioned diagram directories and their manifests. Include any other local assets required by the generated HTML at the paths it references. Keep existing published version folders and their assets unchanged; future releases receive their own folders.
 
 5. Open the saved `index.html` and check its text, property tables, navigation, publication metadata, and images. Confirm that local assets are copied into the version folder and do not depend on changing source files. Run the [local validation commands](../src/README.md#build-and-validate-locally).
 

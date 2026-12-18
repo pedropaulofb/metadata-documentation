@@ -1,4 +1,7 @@
 ### [Dataset Series](https://www.w3.org/TR/vocab-dcat-3/#Class:Dataset_Series) ### {#dataset-series}
+
+**Class diagrams (new tab):** <a href="src/images/diagrams/v2.1.0/plantuml/classes/DatasetSeries.svg" target="_blank" rel="noopener noreferrer">PlantUML</a> · <a href="src/images/diagrams/v2.1.0/mermaid/classes/DatasetSeries.svg" target="_blank" rel="noopener noreferrer">Mermaid</a>
+
 <table class="no-style">   
   <thead> 
     <tr> 

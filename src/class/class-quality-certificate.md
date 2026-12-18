@@ -1,4 +1,7 @@
 ### [Quality certificate](https://www.w3.org/TR/vocab-dqv/#dqv:QualityCertificate) ### {#quality-certificate}
+
+**Class diagrams (new tab):** <a href="src/images/diagrams/v2.1.0/plantuml/classes/QualityCertificate.svg" target="_blank" rel="noopener noreferrer">PlantUML</a> · <a href="src/images/diagrams/v2.1.0/mermaid/classes/QualityCertificate.svg" target="_blank" rel="noopener noreferrer">Mermaid</a>
+
 <table class="no-style">   
   <thead> 
     <tr> 

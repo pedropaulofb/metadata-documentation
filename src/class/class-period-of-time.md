@@ -1,4 +1,7 @@
 ### [Period of time](https://semiceu.github.io/DCAT-AP/releases/3.0.0/#Periodoftime) ### {#period-of-time}
+
+**Class diagrams (new tab):** <a href="src/images/diagrams/v2.1.0/plantuml/classes/PeriodOfTime.svg" target="_blank" rel="noopener noreferrer">PlantUML</a> · <a href="src/images/diagrams/v2.1.0/mermaid/classes/PeriodOfTime.svg" target="_blank" rel="noopener noreferrer">Mermaid</a>
+
 <table class="no-style">   
   <thead> 
     <tr> 

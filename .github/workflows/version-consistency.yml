@@ -23,5 +23,7 @@ jobs:
         run: python -B -m pytest -v src/python/tests
       - name: Check generated Reference property tables
         run: python -B src/python/LinkML_To_Html.py --check
+      - name: Check imported Reference diagrams
+        run: python -B src/python/sync_diagrams.py --check
       - name: Check version consistency
         run: python src/python/check_version_consistency.py

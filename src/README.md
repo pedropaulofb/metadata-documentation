@@ -65,6 +65,21 @@ flowchart TD
     changed -->|"Narrative only"| build["Build without regenerating tables"]
 ```
 
+## Import versioned Reference diagrams
+
+The metadata repository generates both PlantUML and Mermaid SVGs from the canonical Reference LinkML model. After pinning the matching Reference export, import the diagram bundle from a read-only metadata checkout at the verified generation commit (or an externally verified release directory):
+
+```bash
+METADATA_ROOT=/path/to/health-ri-metadata
+METADATA_COMMIT=$(git -C "$METADATA_ROOT" rev-parse HEAD)
+python src/python/sync_diagrams.py --metadata-root "$METADATA_ROOT" \
+  --repository pedropaulofb/health-ri-metadata --branch linkml/diagram-generation \
+  --commit "$METADATA_COMMIT"
+python src/python/sync_diagrams.py --check
+```
+
+The importer verifies the Reference checksum, manifest and every diagram, then writes versioned assets and a separate `SOURCE.json` in `src/images/diagrams/vX.Y.Z/`. Update the overview and class-section link pairs to use the current version. The documentation build never invokes either renderer. Keep historical image files and releases intact; links open the SVGs in another tab.
+
 ## Build and validate locally
 
 Install Bikeshed and update its supporting data:
@@ -93,7 +108,7 @@ python src/python/check_version_consistency.py
 python -B -m pytest -v src/python/tests
 ```
 
-The version checker compares the status version, UML heading, and UML image reference; it does not check every release-related field. Review the remaining metadata using the [release checklist](../releases/README.md#prepare-and-save-a-version).
+The version checker compares the status version, UML heading, diagram provenance and all versioned link targets. Historical PNG-based fixtures retain the original checks. It does not check every release-related field. Review the remaining metadata using the [release checklist](../releases/README.md#prepare-and-save-a-version).
 
 ## Build and publication workflow
 
@@ -109,7 +124,7 @@ flowchart TD
     publish --> pages["Publish latest page, saved versions, and images to gh-pages"]
 ```
 
-The [publication workflow](../.github/workflows/publish.yml) builds the specification for pull requests targeting `main`. A push to upstream `main` builds and publishes the latest specification, then copies committed saved versions and images to GitHub Pages. It does not regenerate property tables or saved version HTML. Pull requests targeting `v2.1` do not trigger that publication workflow; use a local build to preview them. The version consistency workflow runs the Python regression tests, checks generated Reference property tables for drift and validates current version references on pushes and pull requests.
+The [publication workflow](../.github/workflows/publish.yml) builds the specification for pull requests targeting `main`. A push to upstream `main` builds and publishes the latest specification, then copies committed saved versions and images to GitHub Pages. It does not regenerate property tables or saved version HTML. Pull requests targeting `v2.1` do not trigger that publication workflow; use a local build to preview them. The version consistency workflow runs the Python regression tests, checks generated Reference property tables for drift, validates imported Reference diagrams and checks current version references on pushes and pull requests.
 
 ## Reference resources
 

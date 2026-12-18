@@ -1,0 +1,178 @@
+{
+  "branch": "linkml/diagram-generation",
+  "commit": "7f66106149eb49097a8446174291235eef0f1f3c",
+  "files": {
+    "mermaid/classes/Activity.svg": {
+      "sha256": "12ef6e3ab174e34263349a4277867fb5b861fbaf582312952a9d7032b3cf6353",
+      "size_bytes": 19207
+    },
+    "mermaid/classes/Agent.svg": {
+      "sha256": "ada939bc1d696522430058f96010d6013d8ac60058ef31165dc6e7fae60ff9a8",
+      "size_bytes": 40584
+    },
+    "mermaid/classes/Attribution.svg": {
+      "sha256": "a56ff397abe2784ed434335316a40bde27a778c74c6eeb3e043a73da455fa7a0",
+      "size_bytes": 22900
+    },
+    "mermaid/classes/Catalog.svg": {
+      "sha256": "799bf53c349b5284eb7cd01a1d73ff1fb6b0005ab80d633ebe45c675af04d527",
+      "size_bytes": 41451
+    },
+    "mermaid/classes/Checksum.svg": {
+      "sha256": "72f1c31e39be6be5a06971868246b557eebc996709562b504923de5dd9cd3f0d",
+      "size_bytes": 19599
+    },
+    "mermaid/classes/Column.svg": {
+      "sha256": "81b496c58bbde9b1d5ebd3a470d78b280062c638b824f3967ffc49e7265a9f38",
+      "size_bytes": 20610
+    },
+    "mermaid/classes/DataService.svg": {
+      "sha256": "c51759a01500cf96cccbd9194a0094295d9c2781d87ec2258fd11ff459195b1e",
+      "size_bytes": 44442
+    },
+    "mermaid/classes/Dataset.svg": {
+      "sha256": "48c57e743f4b2efbbc649e1e08b3c7b78bf4fd328a5fc11f48887780c2ee6a81",
+      "size_bytes": 89388
+    },
+    "mermaid/classes/DatasetSeries.svg": {
+      "sha256": "5fcc400f86dd4f1cb014afb6aaa6814f12e32bafbcb2a32594cd3ef1a7befd67",
+      "size_bytes": 32092
+    },
+    "mermaid/classes/Distribution.svg": {
+      "sha256": "a4446b5a7634cc4220f51e719eb1255a3370a911c4c6d4dc718d0f4007085167",
+      "size_bytes": 40504
+    },
+    "mermaid/classes/Identifier.svg": {
+      "sha256": "3bb2d7d513ac66abbde49a204b418efd29a630ae47d447d64dbe06d10a329376",
+      "size_bytes": 23140
+    },
+    "mermaid/classes/Kind.svg": {
+      "sha256": "04582e0f2cb5239142cd05c3a21c142686163d2baac8a6f90a20e8d940758ae8",
+      "size_bytes": 30295
+    },
+    "mermaid/classes/PeriodOfTime.svg": {
+      "sha256": "4ccbb49ee9ec433628c35146c4d802a37e70ea6c337c16f346f0d9a6e2f3b79b",
+      "size_bytes": 31992
+    },
+    "mermaid/classes/ProvenanceStatement.svg": {
+      "sha256": "48efbbf60d4e3d866b491b2f87809a0bc36fc7dcb0f114fce35c508108fc5526",
+      "size_bytes": 19212
+    },
+    "mermaid/classes/QualityCertificate.svg": {
+      "sha256": "5a7f498e7c06c70ac02ac0001f4ad7964acb0788766283308b0b06c48268d795",
+      "size_bytes": 19910
+    },
+    "mermaid/classes/Relationship.svg": {
+      "sha256": "f90c1de52e0057775f745c690cd7d1d697b2493948f3cad4c14d8291f64e9783",
+      "size_bytes": 19630
+    },
+    "mermaid/classes/Resource.svg": {
+      "sha256": "7a89cd69bd1f0b88d93c75849784541e385fdaa13d89acbda70efbe466d6b19b",
+      "size_bytes": 14582
+    },
+    "mermaid/classes/Table.svg": {
+      "sha256": "119477c828c47b5d12f5dd694271c7e53e03ae590794948fad75838f2b4d6299",
+      "size_bytes": 23205
+    },
+    "mermaid/classes/TableGroup.svg": {
+      "sha256": "3ee93e9ecf506bdfba9037c08f1a902d28bb476dcbcf46cb1d56ff3f2dce389f",
+      "size_bytes": 22555
+    },
+    "mermaid/full.svg": {
+      "sha256": "ec09e6444861f15bebbfa50aade37a1b237a8158b9dc1a8f53d04f45e4ee90a5",
+      "size_bytes": 183845
+    },
+    "mermaid/overview.svg": {
+      "sha256": "50e08373766fc452c9365c422354ce056d5f8f2cecd34b09aaeda42126cf93e3",
+      "size_bytes": 119725
+    },
+    "plantuml/classes/Activity.svg": {
+      "sha256": "3e1e19e87acbe4e711035f3462fa75d48f2bd4eaaef55af053a6b34ed10a7165",
+      "size_bytes": 6068
+    },
+    "plantuml/classes/Agent.svg": {
+      "sha256": "234ebbca5d5c072112fe636e1315c734f8aab03cdb04f647decc7c8232c82228",
+      "size_bytes": 15165
+    },
+    "plantuml/classes/Attribution.svg": {
+      "sha256": "98f654e33be561d1107f6323b2f43b9474430fd221c751daa42bbe07ac9913d7",
+      "size_bytes": 7364
+    },
+    "plantuml/classes/Catalog.svg": {
+      "sha256": "0343abf96ba064eafef0ab6db1b0ee03edcfed8b43b54ab81c6c1a512e226c77",
+      "size_bytes": 15838
+    },
+    "plantuml/classes/Checksum.svg": {
+      "sha256": "7fb0dd6f1125715b50cee8673c3ecf50483520c96bd05071e40190cba76c3ae3",
+      "size_bytes": 6326
+    },
+    "plantuml/classes/Column.svg": {
+      "sha256": "109afc91f6a751f6558da3d6f3839e15f83bb4c2da38b7adf6ffbb3c53b17f2c",
+      "size_bytes": 6790
+    },
+    "plantuml/classes/DataService.svg": {
+      "sha256": "3abbb210bbd12201f7220f43a5df6d359973d1f91cc08ad25c50afdcfd197e33",
+      "size_bytes": 16456
+    },
+    "plantuml/classes/Dataset.svg": {
+      "sha256": "41427258c1fa6bbab60e65ca2ab56b40e733d116b813bea526d1300621e11a98",
+      "size_bytes": 35563
+    },
+    "plantuml/classes/DatasetSeries.svg": {
+      "sha256": "df6858e282c409693d0f684021956c384a75d48b956b22885eea28ebd2d7e035",
+      "size_bytes": 11375
+    },
+    "plantuml/classes/Distribution.svg": {
+      "sha256": "dcfcf0b7fa7ef884173594272ff941cdc7e706c9cc9c69c04c11ce1bb8fe9fed",
+      "size_bytes": 15689
+    },
+    "plantuml/classes/Identifier.svg": {
+      "sha256": "74d4bfe10c9035db3e0c5408f82309943f6478fd6353adabfe12550e157040c1",
+      "size_bytes": 7689
+    },
+    "plantuml/classes/Kind.svg": {
+      "sha256": "70157dc5e0d528ec2556631469110936ebdd32f7d044c70e2f581c5d35612acd",
+      "size_bytes": 10244
+    },
+    "plantuml/classes/PeriodOfTime.svg": {
+      "sha256": "45e3f7224129d44e685af42d9eeb7c9f11394b869dfe970c7fd6339b96bdf283",
+      "size_bytes": 11141
+    },
+    "plantuml/classes/ProvenanceStatement.svg": {
+      "sha256": "3d779ce5e233b77a38c5b8fd68a1a937fe109bd642ccfa44cd0e900bce50f9e2",
+      "size_bytes": 6162
+    },
+    "plantuml/classes/QualityCertificate.svg": {
+      "sha256": "35b82e5d13eddc46fc48a96667f38eb175443f336795f9c4e308d0138aa939f4",
+      "size_bytes": 6387
+    },
+    "plantuml/classes/Relationship.svg": {
+      "sha256": "6a23be807b2af02be3117bfaba8a7fabbb7f9b256ff78edea5ddff4152124ac1",
+      "size_bytes": 6331
+    },
+    "plantuml/classes/Resource.svg": {
+      "sha256": "1432afb2509dd43c1e7f98a9232f2edc2a2c2a14a87648bd315580d316791e5e",
+      "size_bytes": 4477
+    },
+    "plantuml/classes/Table.svg": {
+      "sha256": "b48a58897f7fe23491b63bd1cddc78219f25a583f43323982185c174966b05f2",
+      "size_bytes": 7671
+    },
+    "plantuml/classes/TableGroup.svg": {
+      "sha256": "1689700cfc1992a6edea4a9af041f225e2766f7d5a8bbae1092d9d7c929de97f",
+      "size_bytes": 7352
+    },
+    "plantuml/full.svg": {
+      "sha256": "a5d176a1645347870f447ce84a6101394657c7123dfdf68d6362703af95871cd",
+      "size_bytes": 73865
+    },
+    "plantuml/overview.svg": {
+      "sha256": "eeb3ade506360494ba08a7b84728cf6ed047d8811ca5af2f56391c8f12f00796",
+      "size_bytes": 47474
+    }
+  },
+  "manifest_sha256": "acc0fead7cd7aa2d1fd846383273da36fcca861f9b71f722de867bbad53c8a17",
+  "model_version": "2.1.0",
+  "reference_sha256": "5ed54a961f88b51ff28a4f09f16c4fe80a7c3b67c8424ab551937a6df0a5d803",
+  "repository": "pedropaulofb/health-ri-metadata"
+}

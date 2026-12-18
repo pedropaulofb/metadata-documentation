@@ -48,13 +48,9 @@ CSVW variable descriptions are included for testing purposes. Their current impl
 
 # Overview and Diagram # {#overview-and-diagram}
 
-An overview of the Health-RI metadata schema is presented in the [Unified Modeling Language (UML)](https://www.omg.org/spec/UML/) diagram below. This UML diagram showcases primary classes (entities), excluding detailed definitions such as `rdfs:label` and `rdfs:comment`. Each block represents a class and lists its attributes (properties). Where properties reference another class, their range is displayed in pink font.
+The following diagrams are generated automatically from the canonical Reference LinkML model, not the derived FDP profile. The overview shows all modeled classes and direct relationships; the detailed view also lists literal and external-class range properties.
 
-If a class is linked to another class by an arrow with a hollow triangular arrowhead, it inherits all properties from the other class (e.g., `dcat:Dataset` inherits from [`dcat:Resource`](http://www.w3.org/ns/dcat#Resource)). Other arrows represent relationships, including their types (e.g., `dcat:Dataset` connects to a [`dcat:DatasetSeries`](http://www.w3.org/ns/dcat#DatasetSeries) via [`dcat:inSeries`](http://www.w3.org/ns/dcat#inSeries)), along with cardinalities (e.g., `dcat:Dataset` connects to zero or more `dcat:DatasetSeries`). **Mandatory relationships** are marked with dark labels, while **recommended relationships** use a lighter color.
-
-The UML diagram separates **main classes** from **supporting classes**. While relationships between main classes are indicated by arrows, supporting class relationships (except for those between the CSVW Table Group, Table, and Column classes) are not visually connected via arrows to maintain clarity in the diagram. Instead, they can be deduced from the pink-colored property ranges listed per class.
-
-Properties derived from draft [HealthDCAT-AP](https://healthdataeu.pages.code.europa.eu/healthdcat-ap/releases/release-6/) (mostly within the `dcat:Dataset` class) are marked blue.
+Arrows point from the class declaring a property to its modeled range class. Each arrow shows the property CURIE and the target-side cardinality. M means Mandatory and R means Recommended. Colors distinguish core, supporting and tabular classes; in each class-specific view the selected class is highlighted. The diagrams do not infer inverse multiplicities or undeclared inheritance. Each class section links to its direct incoming and outgoing relationships.
 
 A tabular overview of all classes and properties—including their range, cardinality, controlled vocabulary (if applicable), and usage notes—is provided below. The [Reference LinkML model](https://github.com/pedropaulofb/health-ri-metadata/blob/723b3184900f4b468367c2f42037a103af63b5e9/dist/linkml/consolidated-reference.yaml) contains this information and also documents property histories (compared to v1 of the Health-RI metadata schema) and specifies the origins of new constraints (whether they stem from DCAT-AP v3, DCAT-AP NL, or HealthDCAT-AP).
 
@@ -63,11 +59,17 @@ A tabular overview of all classes and properties—including their range, cardin
 <div id="uml-class-diagram-v210"></div>
 ## UML Class Diagram v2.1.0 ## {#uml-class-diagram}
 
-<a href="src/images/HRI_metadata_V2.1.png" target="_blank">
-  <img src="src/images/HRI_metadata_V2.1.png"
-       alt="Health-RI Metadata Diagram"
-       title="diagram"
-       style="width: 100%; max-width: 1000px; height: auto;">
-</a>
+The links open SVG diagrams in a new tab; zoom as needed.
+
+<table class="no-style">
+  <thead><tr><th>View</th><th>PlantUML</th><th>Mermaid</th></tr></thead>
+  <tbody>
+    <tr><td>Overview</td><td><a href="src/images/diagrams/v2.1.0/plantuml/overview.svg" target="_blank" rel="noopener noreferrer">PlantUML</a></td><td><a href="src/images/diagrams/v2.1.0/mermaid/overview.svg" target="_blank" rel="noopener noreferrer">Mermaid</a></td></tr>
+    <tr><td>Detailed model</td><td><a href="src/images/diagrams/v2.1.0/plantuml/full.svg" target="_blank" rel="noopener noreferrer">PlantUML</a></td><td><a href="src/images/diagrams/v2.1.0/mermaid/full.svg" target="_blank" rel="noopener noreferrer">Mermaid</a></td></tr>
+    <tr><td>Resource (no declared properties)</td><td><a href="src/images/diagrams/v2.1.0/plantuml/classes/Resource.svg" target="_blank" rel="noopener noreferrer">PlantUML</a></td><td><a href="src/images/diagrams/v2.1.0/mermaid/classes/Resource.svg" target="_blank" rel="noopener noreferrer">Mermaid</a></td></tr>
+  </tbody>
+</table>
+
+Class-specific diagrams for the other 18 classes are linked within their respective sections.
 
 Usage directions for the properties and their associated constraints that apply in the context of this profile, and the range of properties, are listed below.
