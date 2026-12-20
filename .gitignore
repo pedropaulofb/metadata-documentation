@@ -1,2 +1,5 @@
 # Local IDE configuration
 .idea/
+
+# Python bytecode cache
+__pycache__/
