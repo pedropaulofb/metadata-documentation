@@ -43,7 +43,9 @@ are verified against `src/linkml/SOURCE.json` before any HTML is written.
 The output remains `src/property/*.html`; `Resource` has no properties and no
 table. The six-column display and Reference cardinalities are unchanged.
 
-For a new model release, pin the exact reviewed
+For coordinated updates within the documented version, use
+[Reference synchronization](#coordinated-reference-synchronization). For a new
+model release that requires maintainer changes, pin the exact reviewed
 `dist/linkml/consolidated-reference.yaml` and `vocabularies/vocabularies.yaml`
 from the metadata repository, update the source commit, version and both SHA-256
 checksums in `SOURCE.json`, then regenerate, review, and commit the pins with
@@ -73,7 +75,7 @@ The metadata repository generates both PlantUML and Mermaid SVGs from the canoni
 METADATA_ROOT=/path/to/health-ri-metadata
 METADATA_COMMIT=$(git -C "$METADATA_ROOT" rev-parse HEAD)
 python src/python/sync_diagrams.py --metadata-root "$METADATA_ROOT" \
-  --repository pedropaulofb/health-ri-metadata --branch linkml/diagram-generation \
+  --repository pedropaulofb/health-ri-metadata --branch linkml/phase-5-cutover \
   --commit "$METADATA_COMMIT"
 python src/python/sync_diagrams.py --check
 ```
@@ -135,3 +137,35 @@ The [publication workflow](../.github/workflows/publish.yml) builds the specific
 | [DCAT 3](https://www.w3.org/TR/vocab-dcat-3/) | W3C Data Catalog Vocabulary |
 | [DCAT-AP NL 3.0](https://docs.geostandaarden.nl/dcat/dcat-ap-nl30/) | Dutch DCAT application profile |
 | [HealthDCAT-AP](https://healthdataeu.pages.code.europa.eu/healthdcat-ap/) | Health domain DCAT profile |
+
+## Coordinated Reference synchronization
+
+On the fork, the metadata regeneration workflow can prepare a documentation
+PR after an accepted metadata revision passes CI; a manual HTML preview is
+also available. The PR contains the exact Reference and vocabulary inputs,
+versioned diagrams, their provenance, and regenerated HTML property tables.
+It does not publish the site or modify historical releases.
+
+To reproduce the synchronization locally, use a verified checkout of
+`pedropaulofb/health-ri-metadata` at the intended branch head (fetch that
+branch first; the checkout and fetched remote-tracking ref must both match
+the nominated commit):
+
+```bash
+METADATA_ROOT=/path/to/health-ri-metadata
+METADATA_COMMIT=$(git -C "$METADATA_ROOT" rev-parse HEAD)
+python src/python/sync_reference.py --metadata-root "$METADATA_ROOT" \
+  --branch linkml/phase-5-cutover --commit "$METADATA_COMMIT"
+python src/python/LinkML_To_Html.py --check
+python src/python/sync_diagrams.py --check
+python src/python/check_version_consistency.py
+python -m pytest -v src/python/tests
+bikeshed --dry-run spec index.bs
+```
+
+The synchronizer verifies all manifest records against the actual committed
+metadata artifacts, imports only the canonical Reference (never FDP), renders
+in scratch and checks diagram links. It stops before writing if the model
+version or class/table inventory differs from the current documentation.
+Review and update the narrative, Bikeshed includes and release/version links
+explicitly for those changes; then run the ordinary documented release process.
