@@ -114,7 +114,7 @@ def test_semantic_guard_even_with_updated_fixture_checksum(tmp_path, mutation):
 def test_pinned_file_provenance():
     source = json.loads(generator.SOURCE.read_text())
     assert source["repository"] == "pedropaulofb/health-ri-metadata"
-    assert source["branch"] == "linkml/phase-5-cutover"
+    assert source["branch"] in {"linkml/phase-5-cutover", "linkml/automated-regeneration"}
     assert re.fullmatch(r"[0-9a-f]{40}", source["commit"])
     assert source["model_version"] == "2.1.0"
     assert source["files"]["consolidated-reference.yaml"]["source_path"] == "dist/linkml/consolidated-reference.yaml"
